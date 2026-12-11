@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c2d">
+<meta name="description" content="Dokumentasi proyek sistem irigasi otomatis tanaman cabai rawit berbasis ESP32, sensor kelembapan tanah, sensor debit air SE-0004, dan Blynk.">
+<title>Smart Irrigation | Chili Monitoring System</title>
+<style>
+:root{--green:#174b36;--green2:#26734f;--mint:#eaf5ed;--lime:#c8e6a0;--ink:#17251d;--muted:#66756b;--paper:#f7faf6;--white:#fff;--line:#e2ebe3;--orange:#e89a42;--shadow:0 14px 40px rgba(24,63,43,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.02em;color:var(--green)}.logo{width:38px;height:38px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-size:20px}.links{display:flex;gap:22px;align-items:center;font-size:13px;font-weight:650;color:#53645a}.links a:hover{color:var(--green2)}.menu{display:none;border:0;background:var(--mint);border-radius:10px;padding:9px 12px;font-size:18px}
+.hero{background:linear-gradient(120deg,#103b2a,#1d6343 62%,#397c50);color:#fff;padding:76px 0 70px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-100px;top:-210px;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025)}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:45px;align-items:center;position:relative;z-index:1}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:7px 12px;font-size:12px;color:#e2f4e5;letter-spacing:.08em;text-transform:uppercase}.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.06;letter-spacing:-.04em;margin:22px 0 18px}.hero p{color:#d9e9dd;max-width:650px;font-size:16px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;font-weight:750;font-size:14px}.btn.primary{background:var(--lime);color:#173d2b}.btn.ghost{border:1px solid rgba(255,255,255,.4);color:#fff}.hero-art{min-height:270px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);border-radius:28px;padding:25px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 60px rgba(0,0,0,.12)}.plant{font-size:95px;text-align:center;filter:drop-shadow(0 12px 8px rgba(0,0,0,.18))}.art-caption{display:flex;justify-content:space-between;color:#e4f2e6;font-size:12px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px}
+section{padding:74px 0}.section-head{max-width:700px;margin-bottom:28px}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:850;color:var(--green2)}h2{font-size:clamp(27px,3vw,38px);line-height:1.15;letter-spacing:-.03em;color:var(--green);margin:8px 0 12px}.section-head p,.muted{color:var(--muted)}.grid{display:grid;gap:18px}.stats{grid-template-columns:repeat(4,1fr)}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}.stat-label{font-size:12px;color:var(--muted);font-weight:700}.stat-value{font-size:27px;font-weight:850;color:var(--green);margin:8px 0 2px}.stat-note{font-size:11px;color:#839087}.status{display:inline-flex;align-items:center;gap:7px;border-radius:99px;background:#fff4e6;color:#98601e;padding:5px 9px;font-size:11px;font-weight:800}.dot{width:7px;height:7px;background:#d99636;border-radius:50%}
+.split{grid-template-columns:1fr 1fr;align-items:stretch}.feature{display:flex;gap:15px}.feature-icon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:20px}.feature h3,.card h3{margin:0 0 6px;color:var(--green);font-size:17px}.feature p,.card p{margin:0;color:var(--muted);font-size:13px}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:center}.flow-item{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px 10px;text-align:center;min-height:112px}.flow-item b{display:block;color:var(--green);font-size:13px}.flow-item span{font-size:11px;color:var(--muted)}.arrow{text-align:center;color:#8ca995;font-size:20px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:13px}th{background:#eff6ef;color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}.callout{border-left:4px solid var(--green2);background:#edf6ee;padding:16px 18px;border-radius:0 12px 12px 0;color:#385343;font-size:13px;margin-top:18px}
+.cal-grid{grid-template-columns:repeat(3,1fr)}.cal-number{font-size:28px;font-weight:850;color:var(--green);margin:7px 0}.tag{display:inline-block;border-radius:8px;padding:4px 8px;background:var(--mint);color:var(--green2);font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.06em}
+.placeholder{border:1.5px dashed #b8cbbd;border-radius:16px;padding:25px;text-align:center;color:#75877b;background:#fbfdfb;font-size:13px}.placeholder strong{display:block;color:var(--green);font-size:14px;margin-bottom:5px}
+footer{background:#103b2a;color:#dcebe0;padding:35px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.foot small{color:#b4cbb9}.foot a{color:#e2f3d0;font-weight:700}
+@media(max-width:800px){.links{display:none;position:absolute;top:71px;left:0;right:0;background:white;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.hero-grid,.split{grid-template-columns:1fr}.hero{padding:55px 0}.hero-art{min-height:210px}.stats{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.cal-grid{grid-template-columns:1fr}}
+@media(max-width:430px){.stats{grid-template-columns:1fr 1fr}.card{padding:16px}.stat-value{font-size:22px}.nav{height:64px}.links{top:63px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#home"><span class="logo">🌱</span><span>SMART IRRIGATION</span></a>
+<button class="menu" aria-label="Buka menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+<nav class="links">
+<a href="#tentang">Tentang</a><a href="#sistem">Sistem</a><a href="#monitoring">Monitoring</a><a href="#kalibrasi">Kalibrasi</a><a href="#pengujian">Pengujian</a><a href="#dokumentasi">Dokumentasi</a>
+</nav></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><span class="eyebrow">🌶️ Proyek IoT Pertanian</span>
+<h1>Sistem Irigasi Otomatis<br>Tanaman Cabai Rawit</h1>
+<p>Prototipe pemantauan kelembapan tanah dan pengendalian pompa air berbasis ESP32 dengan dukungan dashboard Blynk. Dirancang untuk membantu proses penyiraman tanaman secara otomatis maupun manual.</p>
+<div class="actions"><a class="btn primary" href="#monitoring">Lihat ringkasan sistem</a><a class="btn ghost" href="#sistem">Pelajari rancangan</a></div></div>
+<div class="hero-art"><div class="plant">🌶️🌿</div><div class="art-caption"><span>ESP32 • IoT • Smart Farming</span><span>Prototype Project</span></div></div>
+</div></section>
+
+<section id="tentang"><div class="wrap">
+<div class="section-head"><span class="kicker">01 / Tentang proyek</span><h2>Penyiraman lebih terukur dengan sistem pemantauan</h2><p>Proyek ini mengembangkan prototipe irigasi untuk tanaman cabai rawit. ESP32 membaca sensor kelembapan tanah, mengendalikan pompa melalui relay, serta mengirimkan informasi sistem ke Blynk.</p></div>
+<div class="grid split">
+<div class="card feature"><div class="feature-icon">🎯</div><div><h3>Tujuan</h3><p>Membangun sistem yang dapat memantau kondisi media tanam dan membantu mengatur penyiraman berdasarkan nilai kelembapan.</p></div></div>
+<div class="card feature"><div class="feature-icon">⚙️</div><div><h3>Fungsi utama</h3><p>Menyediakan mode otomatis dan manual, pemantauan debit dan volume air, serta tampilan informasi melalui OLED dan Blynk.</p></div></div>
+</div></div></section>
+
+<section id="sistem" style="background:#f0f6f0"><div class="wrap">
+<div class="section-head"><span class="kicker">02 / Rancangan sistem</span><h2>Alur kerja prototipe</h2><p>Komponen utama saling terhubung untuk membaca kondisi tanah, mengatur pompa, dan memantau aliran air.</p></div>
+<div class="flow">
+<div class="flow-item"><div style="font-size:25px">🌱</div><b>Sensor tanah</b><span>Membaca kelembapan</span></div><div class="arrow">➜</div>
+<div class="flow-item"><div style="font-size:25px">🧠</div><b>ESP32</b><span>Memproses data & logika</span></div><div class="arrow">➜</div>
+<div class="flow-item"><div style="font-size:25px">🚰</div><b>Relay & pompa</b><span>Mengatur aliran air</span></div>
+</div>
+<div class="grid split" style="margin-top:18px">
+<div class="card"><h3>Komponen perangkat keras</h3><p>ESP32 Dev Module, sensor kelembapan tanah, sensor debit air SE-0004, modul relay, pompa air, OLED SSD1306, dan kabel penghubung.</p></div>
+<div class="card"><h3>Perangkat lunak & konektivitas</h3><p>Arduino IDE untuk pemrograman ESP32, Wi-Fi untuk konektivitas, serta Blynk untuk pemantauan dan kontrol jarak jauh.</p></div>
+</div>
+<div class="callout"><b>Catatan rancangan:</b> sensor debit SE-0004 menggunakan suplai 5 V dan keluaran sinyal pada GPIO27 sesuai konfigurasi yang dilaporkan. Pastikan level tegangan sinyal aman untuk GPIO ESP32 (maksimum 3,3 V); gunakan level shifter atau pembagi tegangan bila keluaran sensor mencapai 5 V.</div>
+</div></section>
+
+<section id="monitoring"><div class="wrap">
+<div class="section-head"><span class="kicker">03 / Monitoring</span><h2>Ringkasan kondisi sistem</h2><p>Panel ini disiapkan sebagai tampilan dashboard. Saat ini belum terhubung langsung ke perangkat ESP32/Blynk, sehingga nilai real-time belum ditampilkan.</p></div>
+<div class="grid stats">
+<div class="card"><div class="stat-label">Kelembapan tanah</div><div class="stat-value">— %</div><span class="status"><i class="dot"></i> Menunggu data</span></div>
+<div class="card"><div class="stat-label">Debit air</div><div class="stat-value">— L/menit</div><div class="stat-note">Belum ada streaming data</div></div>
+<div class="card"><div class="stat-label">Volume air</div><div class="stat-value">— mL</div><div class="stat-note">Belum ada streaming data</div></div>
+<div class="card"><div class="stat-label">Status pompa</div><div class="stat-value">—</div><div class="stat-note">Status belum terhubung</div></div>
+</div>
+<div class="grid split" style="margin-top:18px">
+<div class="card"><h3>Mode pengoperasian</h3><p><b>Otomatis:</b> pompa dikendalikan berdasarkan pembacaan kelembapan dan batas yang ditetapkan pada program.</p><p style="margin-top:10px"><b>Manual:</b> pengguna mengendalikan pompa melalui kontrol Blynk.</p></div>
+<div class="card"><h3>Status konektivitas</h3><p>Wi-Fi: menunggu integrasi</p><p>Blynk: menunggu integrasi</p><p style="margin-top:10px" class="muted">Integrasi memerlukan konfigurasi datastream Blynk dan endpoint yang aman. Token autentikasi tidak disimpan di halaman publik.</p></div>
+</div>
+</div></section>
+
+<section id="kalibrasi" style="background:#f0f6f0"><div class="wrap">
+<div class="section-head"><span class="kicker">04 / Kalibrasi sensor debit</span><h2>Pengujian sensor aliran SE-0004</h2><p>Data berikut berasal dari pengujian yang telah dilaporkan selama proses kalibrasi prototipe.</p></div>
+<div class="grid cal-grid">
+<div class="card"><span class="tag">Volume aktual</span><div class="cal-number">250 mL</div><p>Air yang tertampung pada pengujian terakhir.</p></div>
+<div class="card"><span class="tag">Durasi pompa ON</span><div class="cal-number">20,06 detik</div><p>Durasi berdasarkan stopwatch.</p></div>
+<div class="card"><span class="tag">Debit rata-rata aktual</span><div class="cal-number">0,748 L/menit</div><p>Dihitung dari 0,25 liter dibagi durasi 20,06 detik.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>Konstanta kalibrasi yang digunakan pada kode</h3><div class="cal-number">52.212 pulsa/liter</div><p>Nilai ini diturunkan dari catatan 13.053 pulsa untuk volume 0,25 liter. Perlakukan sebagai konstanta hasil kalibrasi sementara dan validasi kembali dengan pengukuran berulang sebelum dinyatakan final.</p></div>
+<div class="callout"><b>Catatan penting:</b> angka debit aktual 0,748 L/menit berada dalam rentang spesifikasi yang tercantum pada sensor (0,3–5 L/menit). Namun, akurasi konstanta pulsa perlu diperiksa lagi dengan membandingkan volume hasil pembacaan program terhadap volume wadah ukur pada beberapa pengujian.</div>
+</div></section>
+
+<section id="pengujian"><div class="wrap">
+<div class="section-head"><span class="kicker">05 / Pengujian & evaluasi</span><h2>Ringkasan hasil yang sudah diamati</h2><p>Bagian ini memisahkan hasil yang telah diamati dari data yang masih perlu dilengkapi agar laporan tetap akurat.</p></div>
+<div class="table-wrap"><table><thead><tr><th>Aspek</th><th>Hasil pengamatan</th><th>Status dokumentasi</th></tr></thead><tbody>
+<tr><td>Pompa OFF</td><td>Pembacaan debit stabil pada 0,00 L/menit setelah kondisi transien berhenti.</td><td><span class="tag">Teramati</span></td></tr>
+<tr><td>Pompa ON</td><td>Sensor mendeteksi pulsa dan menampilkan debit saat air mengalir.</td><td><span class="tag">Teramati</span></td></tr>
+<tr><td>Mode manual</td><td>Kontrol pompa melalui Blynk telah diuji.</td><td><span class="tag">Teramati</span></td></tr>
+<tr><td>Mode otomatis</td><td>Logika pengendalian berdasarkan kelembapan tersedia pada program.</td><td><span class="tag">Perlu tabel uji</span></td></tr>
+<tr><td>OLED & konektivitas</td><td>OLED, Wi-Fi, dan Blynk dilaporkan berjalan normal.</td><td><span class="tag">Teramati</span></td></tr>
+</tbody></table></div>
+<div class="callout">Lengkapi tabel dengan tanggal pengujian, kondisi media tanam, nilai ADC, kelembapan, status pompa, debit, volume aktual, volume terbaca, dan persentase error. Jangan memasukkan nilai yang belum diukur.</div>
+</div></section>
+
+<section id="dokumentasi" style="background:#f0f6f0"><div class="wrap">
+<div class="section-head"><span class="kicker">06 / Dokumentasi</span><h2>Proses pengembangan prototipe</h2><p>Tambahkan foto asli perangkat dan proses pengujian agar website menjadi dokumentasi proyek yang lengkap.</p></div>
+<div class="grid split">
+<div class="placeholder"><strong>📷 Foto prototipe</strong>Ganti area ini dengan foto keseluruhan rangkaian alat.</div>
+<div class="placeholder"><strong>🔌 Foto rangkaian ESP32</strong>Tambahkan foto sensor, relay, pompa, dan koneksi kabel.</div>
+<div class="placeholder"><strong>💧 Foto pengujian debit</strong>Tambahkan foto pengukuran volume air menggunakan wadah ukur.</div>
+<div class="placeholder"><strong>📱 Screenshot Blynk & OLED</strong>Tambahkan bukti tampilan monitoring dan kontrol.</div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><div><b>🌱 SMART IRRIGATION — CHILI MONITORING SYSTEM</b><br><small>Dokumentasi proyek prototipe irigasi otomatis berbasis ESP32.</small></div><small>Website proyek • GitHub Pages ready</small></div></footer>
+<script>
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));
+</script>
+</body></html>
